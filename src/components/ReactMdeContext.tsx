@@ -40,6 +40,8 @@ export type ReactMdeContextData = {
   preview: RefObj<HTMLDivElement>;
   selectedTab: Tab;
   setSelectedTab: Dispatch<SetStateAction<Tab>>;
+  /** Notifies the provider listener without changing an already-matching tab. */
+  onTabChange: (tab: Tab) => void;
   getIcon: GetIcon;
   getTextState: () => TextState;
   textApi: TextAreaTextApi;
@@ -63,6 +65,8 @@ const ReactMdeContext = createContext<ReactMdeContextData | undefined>(
 
 export type ReactMdeProviderProps = {
   children: any;
+  /** Controlled write/preview tab. Omit to let the provider keep its own tab state. */
+  selectedTab?: Tab;
   onTabChange?: (tab: Tab) => void;
   getIcon?: GetIcon;
   disableMaximize?: boolean;
@@ -75,6 +79,7 @@ export type ReactMdeProviderProps = {
 
 export const ReactMdeProvider = (props: ReactMdeProviderProps) => {
   const {
+    selectedTab: selectedTabProp,
     onTabChange,
     getIcon = (name, additionalProps) => <SvgIcon icon={name} additionalProps={additionalProps} />,
     disableMaximize,
@@ -143,13 +148,31 @@ export const ReactMdeProvider = (props: ReactMdeProviderProps) => {
   }, [bumpSelection]);
 
   const preview = useRef<null | HTMLDivElement>(null);
-  const [selectedTab, setSelectedTab] = useState<Tab>('write');
+  const [uncontrolledTab, setUncontrolledTab] = useState<Tab>(selectedTabProp ?? 'write');
+  const selectedTab = selectedTabProp ?? uncontrolledTab;
+  const selectedTabRef = useRef(selectedTab);
+  selectedTabRef.current = selectedTab;
+  const selectedTabPropRef = useRef(selectedTabProp);
+  selectedTabPropRef.current = selectedTabProp;
+  const onTabChangeRef = useRef(onTabChange);
+  onTabChangeRef.current = onTabChange;
 
-  useEffect(() => {
-    if (onTabChange) {
-      onTabChange(selectedTab);
+  const notifyTabChange = useCallback((tab: Tab) => {
+    onTabChangeRef.current?.(tab);
+  }, []);
+
+  const setSelectedTab = useCallback((value: SetStateAction<Tab>) => {
+    const current = selectedTabRef.current;
+    const next = typeof value === 'function' ? value(current) : value;
+    if (next === current) {
+      return;
     }
-  }, [selectedTab]);
+    if (selectedTabPropRef.current === undefined) {
+      selectedTabRef.current = next;
+      setUncontrolledTab(next);
+    }
+    onTabChangeRef.current?.(next);
+  }, []);
 
   const [maximized, setMaximized] = useState(initialMaximized || false);
 
@@ -179,6 +202,7 @@ export const ReactMdeProvider = (props: ReactMdeProviderProps) => {
         textApi: textApi.current,
         selectedTab,
         setSelectedTab,
+        onTabChange: notifyTabChange,
         getIcon,
         preview,
         textarea,

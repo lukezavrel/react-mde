@@ -73,7 +73,8 @@ given a command name.
 
 The types are described below
 
-- **onTabChange?: (tab: Tab) => void;**
+- **selectedTab?: "write" | "preview"**: Controlled write/preview tab. When omitted, the provider keeps the tab itself and starts on `"write"`.
+- **onTabChange?: (tab: Tab) => void;** Called when the user selects a different tab. Not called on mount.
 - **getIcon?: GetIcon** An optional set of button content options, to allow custom icon rendering.
 - **disableMaximize?: boolean;** Disables the maximize command.
 - **initialMaximized?: boolean;** The initial maximized state; defaults to false.
@@ -88,6 +89,7 @@ The types are described below
 - **value: string**: The Markdown value.
 - **onChange: (value: string)**: Event handler for the `onChange` event.
   state changes: allow the component user to customize surrounding CSS for allowing to expand to full screen editing.
+- **selectedTab?: "write" | "preview"**: Controlled write/preview tab. Same role as `ReactMdeProvider`'s `selectedTab`. When both are set, the editor value is the one shown.
 - **customLayout?**: React.ReactNode: Allows providing a custom toolbar layout, ie. adding new commands.
 - **generateMarkdownPreview: (markdown: string) => Promise<string | ReactElement>;**: Function that should return a Promise to the generated HTML or a React element for the preview. If this `prop` is falsy, then no preview is going to be generated.
 - **loadingPreview**: What to display in the preview while it is loading. Value can be string, React Element or anything React can render.
