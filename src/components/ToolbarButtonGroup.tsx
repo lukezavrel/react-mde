@@ -9,11 +9,13 @@ export type ToolbarButtonGroupProps = {
 export const ToolbarButtonGroup = (props: ToolbarButtonGroupProps) => {
   const { children, className = '' } = props;
   const reactMde = useReactMde();
+  const onPreviewTab = reactMde.selectedTab === 'preview';
+
   return (
     <ul
       className={`mde-header-group ${className}`}
       style={{
-        visibility: reactMde.selectedTab == 'preview' ? 'hidden' : 'visible',
+        display: onPreviewTab ? 'none' : undefined,
       }}>
       {children}
     </ul>

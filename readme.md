@@ -79,7 +79,7 @@ The types are described below
 - **disableMaximize?: boolean;** Disables the maximize command.
 - **initialMaximized?: boolean;** The initial maximized state; defaults to false.
 - **onMaximizedChange: (isMaximized: boolean) => void**: Function called when maximized
-- **l18n?**: A localization option. It contains the strings `write`, `preview`,`uploadingFile`,`pasteDropSelect`,`tableInsertInfoStart`,`tableInsertInfoEnd`.
+- **l18n?**: A localization option. It contains the strings `write`, `preview`,`uploadingFile`,`pasteDropSelect`,`tableInsertInfoStart`,`tableInsertInfoEnd`, and optional `showMore`, `showLess`, and `edit`.
 - **children: any;** Pass children for adding custom non-ui commands
 
 ## ReactMdeEditor Props
@@ -95,6 +95,8 @@ The types are described below
 - **loadingPreview**: What to display in the preview while it is loading. Value can be string, React Element or anything React can render.
 - **readOnly?: boolean**: Flag to render the editor in read-only mode.
 - **minHeight?: number**: Minimum height for textarea while in write.
+- **maxPreviewHeight?: number**: Maximum height, in pixels, for the preview only. The write area is unchanged. The preview is clipped with a fade and a "Show more" button (`l18n.showMore`); choosing it shows the preview without the height cap and a "Show less" button (`l18n.showLess`) that applies the cap again. Ignored while the editor is maximized.
+- **hidePreviewHeader?: boolean**: When true, the header is hidden on the preview tab. Hovering the editor shows an `Edit` button (`l18n.edit`) in the top-right corner that switches back to the write tab.
 - **disablePreview?: boolean**: Flag to disable built-in preview, when you need to handle it outside the component.
 - **loadSuggestions?: (text: string, triggeredBy: string) => Promise<Suggestion[]>**: Function to load mention suggestions based on the
   given `text` and `triggeredBy` (character that triggered the suggestions). The result should be an array of `{preview: React.ReactNode, value: string}`.

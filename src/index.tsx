@@ -75,6 +75,12 @@ export interface L18n {
   backgroundColor?: string;
   defaultColor?: string;
   defaultBackgroundColor?: string;
+  /** Label for the preview control that removes `maxPreviewHeight`. */
+  showMore?: string;
+  /** Label for the preview control that applies `maxPreviewHeight` again. */
+  showLess?: string;
+  /** Label for the control that returns from preview to the write tab. */
+  edit?: string;
 }
 
 export interface MarkdownState {

@@ -11,6 +11,9 @@ const zhL18n: L18n = {
   backgroundColor: '背景颜色',
   defaultColor: '默认',
   defaultBackgroundColor: '默认',
+  showMore: '显示更多',
+  showLess: '显示更少',
+  edit: '编辑',
 };
 
 export default zhL18n;

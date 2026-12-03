@@ -38,6 +38,13 @@ export type ReactMdeEditorProps = {
   l18n?: L18n;
   textAreaComponent?: any;
   minHeight?: number;
+  /**
+   * Maximum height of the preview, in pixels.
+   * Taller content stays clipped until "Show more".
+   */
+  maxPreviewHeight?: number;
+  /** Hides the header on the preview tab; shows an Edit control on container hover. */
+  hidePreviewHeader?: boolean;
   children?: any;
 };
 
@@ -55,13 +62,17 @@ export const ReactMdeEditor = React.forwardRef((props: ReactMdeEditorProps, ref)
     textAreaComponent,
     onChange,
     minHeight,
+    maxPreviewHeight,
+    hidePreviewHeader = false,
     uploadFile,
     selectedTab: selectedTabProp,
   } = props;
 
   const reactMde = useReactMde();
-  const { maximized, preview } = reactMde;
+  const { maximized, preview, l18n } = reactMde;
+  const limitPreview = maxPreviewHeight != null && !maximized;
   const selectedTab = selectedTabProp ?? reactMde.selectedTab;
+  const previewHeaderHidden = hidePreviewHeader && selectedTab === 'preview';
 
   const setSelectedTab = useCallback((value: React.SetStateAction<Tab>) => {
     const next = typeof value === 'function' ? value(selectedTab) : value;
@@ -84,11 +95,28 @@ export const ReactMdeEditor = React.forwardRef((props: ReactMdeEditorProps, ref)
 
   return (
     <ReactMdeContext.Provider value={contextValue}>
-      <div className={`react-mde ${maximized ? 'maximized' : ''}`} ref={ref as React.RefObject<HTMLDivElement>}>
-        <Toolbar customLayout={customLayout} disablePreview={disablePreview} />
+      <div
+        className={`react-mde ${maximized ? 'maximized' : ''}${
+          previewHeaderHidden ? ' react-mde-preview-header-hidden' : ''
+        }`}
+        ref={ref as React.RefObject<HTMLDivElement>}>
+        {!previewHeaderHidden && (
+          <Toolbar customLayout={customLayout} disablePreview={disablePreview} />
+        )}
+        {previewHeaderHidden && (
+          <button
+            type="button"
+            className="mde-preview-edit-button"
+            data-testid="mde-preview-edit"
+            onClick={() => setSelectedTab('write')}>
+            {l18n?.edit ?? 'Edit'}
+          </button>
+        )}
         <div
           className="react-mde-editor"
-          style={{ display: selectedTab !== 'write' ? 'none' : 'flex' }}>
+          style={{
+            display: selectedTab !== 'write' ? 'none' : 'flex',
+          }}>
           <TextArea
             onChange={(newValue: string) => {
               if (onChange) {
@@ -118,6 +146,9 @@ export const ReactMdeEditor = React.forwardRef((props: ReactMdeEditorProps, ref)
             loadingPreview={loadingPreview}
             generateMarkdownPreview={generateMarkdownPreview}
             markdown={value}
+            maxPreviewHeight={limitPreview ? maxPreviewHeight : undefined}
+            showMoreLabel={l18n?.showMore}
+            showLessLabel={l18n?.showLess}
           />
         )}
       </div>

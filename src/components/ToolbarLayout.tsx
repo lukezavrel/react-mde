@@ -22,7 +22,13 @@ import { useReactMde } from './ReactMdeContext.js';
 
 export const ToolbarLayout = (props: { beforeSpacer?: any, afterSpacer?: any }) => {
   const { beforeSpacer, afterSpacer } = props;
-  const { disableMaximize, enableTextColor, enableBackgroundColor } = useReactMde();
+  const {
+    disableMaximize,
+    enableTextColor,
+    enableBackgroundColor,
+    selectedTab,
+  } = useReactMde();
+  const onPreviewTab = selectedTab === 'preview';
   return (
     <>
       <ToolbarButtonGroup key="font">
@@ -49,7 +55,7 @@ export const ToolbarLayout = (props: { beforeSpacer?: any, afterSpacer?: any }) 
       {beforeSpacer}
       {/* <ul className='spacer' /> */}
       {afterSpacer}
-      {!disableMaximize && (
+      {!disableMaximize && !onPreviewTab && (
         <ul className="maximizeRight">
           <ToggleMaximizeCommand />
         </ul>

@@ -3,6 +3,100 @@
   min-height: 150px;
 }
 
+.mde-preview.mde-preview-collapsed {
+  position: relative;
+  overflow: hidden;
+}
+
+.mde-preview-show-all {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  height: min(72px, 100%);
+  padding: 0 8px 8px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 62%);
+  pointer-events: none;
+}
+
+.mde-preview-hide-all {
+  display: flex;
+  padding: 8px 8px 10px;
+}
+
+.react-mde.react-mde-preview-header-hidden {
+  position: relative;
+}
+
+.react-mde.react-mde-preview-header-hidden .mde-preview-edit-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  border: 0;
+  border-radius: 4px;
+  padding: 4px 8px;
+  line-height: 20px;
+  font-size: 13px;
+  color: #333238;
+  background-color: transparent;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, background-color 0.15s;
+}
+
+.react-mde.react-mde-preview-header-hidden:hover .mde-preview-edit-button,
+.react-mde.react-mde-preview-header-hidden:focus-within .mde-preview-edit-button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.react-mde.react-mde-preview-header-hidden .mde-preview-edit-button:hover,
+.react-mde.react-mde-preview-header-hidden .mde-preview-edit-button:focus-visible {
+  background-color: #ececef;
+  outline: 1px solid #1068bf;
+  outline-offset: 1px;
+}
+
+.mde-preview-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+
+.mde-preview-toggle-line {
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: #dcdcde;
+}
+
+.mde-preview-toggle-button {
+  pointer-events: auto;
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 20px;
+  color: #333238;
+}
+
+.mde-preview-toggle-button:hover {
+  background-color: #ececef;
+}
+
+.mde-preview-toggle-button:focus-visible {
+  outline: 1px solid #1068bf;
+  outline-offset: 1px;
+  background-color: #ececef;
+}
+
 .mde-preview-content {
   padding: 10px;
 }
@@ -244,6 +338,7 @@ div.mde-header {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
+  min-height: 44px;
   border-bottom: 1px solid #c8ccd0;
   border-radius: 2px 2px 0 0;
   background: #f9f9f9;
@@ -267,18 +362,25 @@ div.mde-header ul.maximizeRight {
 div.mde-tabs {
   display: flex;
   flex-direction: row;
+  align-items: center;
+  align-self: stretch;
+  box-sizing: border-box;
 }
 
 div.mde-tabs button {
   border-radius: 2px;
-  margin: 6px 3px;
+  margin: 0 3px;
+  padding: 4px 8px;
+  line-height: 20px;
+  font-size: 13px;
   background-color: transparent;
   border: 1px solid transparent;
   cursor: pointer;
+  box-sizing: border-box;
 }
 
 div.mde-tabs button:first-child {
-  margin-left: 6px;
+  margin-left: 9px;
 }
 
 div.mde-tabs button.selected {

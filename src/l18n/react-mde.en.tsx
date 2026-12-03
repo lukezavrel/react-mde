@@ -12,6 +12,9 @@ const enL18n: L18n = {
   backgroundColor: 'Background color',
   defaultColor: 'Default',
   defaultBackgroundColor: 'Default',
+  showMore: 'Show more',
+  showLess: 'Show less',
+  edit: 'Edit',
 };
 
 export default enL18n;
